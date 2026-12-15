@@ -1,4 +1,4 @@
-const baseUrl = "https://qauto.forstudy.space/";
+const baseUrl = "https://qauto2.forstudy.space/";
 const login = "guest";
 const password = "welcome2qauto";
 
@@ -214,12 +214,14 @@ describe("Cypress Actions", () => {
     it("creates a new user when valid registration data is submitted", () => {
       enterField("#signupName", "John");
       enterField("#signupLastName", "Doe");
-      enterField("#signupEmail", randomizeEmail());
+      const randomEmail = randomizeEmail();
+      enterField("#signupEmail", randomEmail);
       enterField("#signupPassword", "Password1", { sensitive: true });
       enterField("#signupRepeatPassword", "Password1", { sensitive: true });
 
       cy.contains("button", "Register").should("be.enabled").click();
       cy.location("pathname").should("include", "/panel/garage");
+      cy.task("log", `Created user email: ${randomEmail}`);
     });
   });
 
