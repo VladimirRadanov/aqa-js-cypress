@@ -15,10 +15,21 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "APP_ENV=test cypress run --spec cypress/e2e/Lesson21_cyEnv.cy.js",
+    "test:open": "APP_ENV=test cypress open",
+    "prod": "APP_ENV=prod cypress run --spec cypress/e2e/Lesson21_cyEnv.cy.js",
+    "prod:open": "APP_ENV=prod cypress open",
+    "delete:reports": "rm cypress/results/* || true",
+    "combine:reports": "jrm cypress/results/combined-report.xml \"cypress/results/*.xml\"",
+    "prereport": "npm run delete:reports",
+    "report": "cypress run --reporter cypress-multi-reporters --reporter-options configFile=reporter-config.json",
+    "postreport": "npm run combine:reports"
   },
   "devDependencies": {
-    "cypress": "^16.2.1",
-    "cypress-xpath": "^2.0.1"
+    "cypress": "^16.5.1",
+    "cypress-multi-reporters": "^2.1.0",
+    "cypress-xpath": "^2.0.1",
+    "mocha-junit-reporter": "^2.2.1",
+    "mochawesome": "^8.1.1"
   }
 }
