@@ -1,3 +1,5 @@
+require('@cypress/xpath');
+
 class ExpensesPage {
   addExpense(mileage, liters, totalCost) {
     cy.contains("Add an expense").click();
@@ -8,6 +10,13 @@ class ExpensesPage {
       .contains("button.btn.btn-primary", "Add")
       .click();
   }
+
+  checkExpense(mileage, liters, totalCost) {
+    cy.xpath('//app-fuel-expenses//table/tbody/tr/td[2]').should('contain', mileage);
+    cy.xpath('//app-fuel-expenses//table/tbody/tr/td[3]').should('contain', liters);
+    cy.xpath('//app-fuel-expenses//table/tbody/tr/td[4]').should('contain', totalCost);
+  }
+
 }
 
 module.exports = ExpensesPage;
