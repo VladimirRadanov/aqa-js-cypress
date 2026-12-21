@@ -26,6 +26,7 @@
     "postreport": "npm run combine:reports"
   },
   "devDependencies": {
+    "@cypress/xpath": "^2.0.3",
     "cypress": "^16.5.1",
     "cypress-multi-reporters": "^2.1.0",
     "cypress-xpath": "^2.0.1",
