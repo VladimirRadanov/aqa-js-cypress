@@ -1,17 +1,17 @@
-const baseUrl = "https://qauto2.forstudy.space/";
-const login = "guest";
-const password = "welcome2qauto";
-
 function openRegistrationForm() {
-  cy.visit(baseUrl, {
-    auth: {
-      username: login,
-      password: password,
-    },
-  });
+  cy.env(["baseUrl", "username", "password"]).then(
+    ({ baseUrl, username, password }) => {
+      cy.visit(baseUrl, {
+        auth: {
+          username,
+          password,
+        },
+      });
 
-  cy.contains("button", "Sign up").click();
-  cy.get("#signupName").should("be.visible");
+      cy.contains("button", "Sign up").click();
+      cy.get("#signupName").should("be.visible");
+    },
+  );
 }
 
 function randomizeEmail() {
