@@ -19,10 +19,12 @@ Cypress.Commands.add("login", () => {
     }
   });
 
-  cy.get("button.header_signin").click();
-  cy.get("#signinEmail").type("user1794258071673@example.com");
-  cy.get("#signinPassword").type("Password1", { sensitive: true });
-  cy.contains("button", "Login").click();
+  cy.env(["userEmail", "userPassword"]).then(({ userEmail, userPassword }) => {
+    cy.get("button.header_signin").click();
+    cy.get("#signinEmail").type(userEmail);
+    cy.get("#signinPassword").type(userPassword, { sensitive: true });
+    cy.contains("button", "Login").click();
+  });
 });
 //
 // -- This is a child command --
